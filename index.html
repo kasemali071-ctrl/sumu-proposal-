@@ -1,1 +1,92 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sumu 💗</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:linear-gradient(135deg,#ffe4ef,#fff);font-family:Arial,sans-serif;color:#71354d;text-align:center}
+.card{max-width:700px;margin:20px auto;background:white;border-radius:25px;padding:25px;box-shadow:0 10px 35px #e7a1c5}
+h1{color:#e34491;font-size:36px}
+img{width:230px;height:230px;object-fit:cover;border-radius:22px}
+button{padding:15px 25px;border:none;border-radius:30px;font-size:17px;margin:10px;cursor:pointer}
+#yes{background:#e34491;color:white}
+#no{background:#fff0f6;color:#c83c79}
+.panel{background:#fff0f7;padding:20px;border-radius:20px;margin-top:20px}
+.hidden{display:none}
+video{width:100%;border-radius:15px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>Hey, Sumu! 💗</h1>
+<p>Sumu, tomar jonno amar ekta chhoto surprise ache…</p>
+<p><b>Would you like to hear something from my heart?</b></p>
+
+<img src="sumu-photo.jpg" alt="Sumu">
+
+<p>Ekta chhoto question…<br>
+Will you give this heartfelt proposal a chance?</p>
+
+<button id="yes">YES 💖</button>
+<button id="no">NO 🙈</button>
+
+<p id="status"></p>
+
+<div id="videoPanel" class="panel hidden">
+<h2>Just for you, Sumu 💌</h2>
+<p>Tomar jonno ei chhoto video-ta…</p>
+<video id="vid" controls playsinline>
+<source src="sumu-proposal.mp4" type="video/mp4">
+</video>
+</div>
+
+<div id="lovePanel" class="panel hidden">
+<h2>Thank you, Sumu! 🌸</h2>
+<p>Ami tomar feelings-ke respect kori.</p>
+<p>You deserve trust, kindness, laughter and genuine affection.</p>
+<p>Tomar happiness ar comfort amar kache important. 💞</p>
+🌸💗✨🌹
+</div>
+</div>
+
+<script>
+const yes=document.getElementById("yes");
+const no=document.getElementById("no");
+const status=document.getElementById("status");
+let n=0;
+
+no.onclick=()=>{
+n++;
+status.textContent=[
+"Please, ekbar bhebe dekho 🥺",
+"Sumu, tomar moner kotha bolo 🌷",
+"Arekta chance? No pressure 💗",
+"Tomar answer ami respect korbo 💌"
+][(n-1)%4];
+no.style.transform=`translate(${Math.random()*100-50}px,${Math.random()*40-20}px)`;
+};
+
+yes.onclick=()=>{
+status.textContent="Thank you for opening my surprise 💗";
+yes.style.display="none";
+no.style.display="none";
+document.getElementById("videoPanel").classList.remove("hidden");
+document.getElementById("lovePanel").classList.remove("hidden");
+document.getElementById("vid").play().catch(()=>{});
+for(let i=0;i<30;i++){
+let e=document.createElement("span");
+e.textContent="💗";
+e.style.position="fixed";
+e.style.left=Math.random()*100+"vw";
+e.style.top=Math.random()*100+"vh";
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),3000);
+}
+};
+</script>
+</body>
+  </html>
+  
